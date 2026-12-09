@@ -81,7 +81,10 @@ nav {
 .page-section--dark {
     background-color: var(--secondary-black);
     color: var(--tertiary-white);
-    padding: 100px 0px 100px;
+    /* scales with screen height, capped at the old 100px. phones are pinned back to 100px in the mobile media query */
+    padding: clamp(2.5rem, 8vh, 100px) 0px;
+    /* top a few px tighter so the content sits slightly higher */
+    padding-top: calc(clamp(2.5rem, 8vh, 100px) - 20px);
 }
 
 /* first section fills the rest of the screen under the navbar, so no white gap shows on tall screens.
@@ -666,6 +669,11 @@ nav {
 
 /* * styling for mobile devices and small screens */
 @media (max-width: 700px) {
+    /* phones keep the original fixed padding on dark sections */
+    .page-section--dark {
+        padding: 100px 0px;
+    }
+
     #welcome-div {
         flex-direction: column;
         gap: 60px;
